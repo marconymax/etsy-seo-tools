@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="monetag" content="79834cfa736b4c347a61caf7b8b644b2">
+  <script src="https://quge5.com/88/tag.min.js" data-zone="309341" async data-cfasync="false"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etsy Fee Calculator (2026) — Profit, Margin &amp; Country Fee Breakdown</title>
+  <meta name="description" content="Use our accurate 2026 Etsy fee calculator to estimate listing, 6.5% transaction, payment processing, Offsite Ads, UK/EU/Canada/India regulatory fees, and net profit instantly.">
+  <link rel="canonical" href="https://etsy-seo-tools-glhd.vercel.app/etsy-fee-calculator/">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" href="/favicon.ico">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Etsy Fee Calculator (2026) — Profit, Margin &amp; Country Fee Breakdown">
+  <meta property="og:description" content="Calculate Etsy seller fees, payment processing across 6 regions, Offsite Ads, break-even pricing, and true net profit 100% free in your browser.">
+  <meta property="og:url" content="https://etsy-seo-tools-glhd.vercel.app/etsy-fee-calculator/">
+  <meta property="og:site_name" content="Etsy SEO Tools">
+  <meta property="og:image" content="https://etsy-seo-tools-glhd.vercel.app/images/etsy-fee-breakdown-chart.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Etsy Fee Calculator (2026) — Profit, Margin &amp; Country Fee Breakdown">
+  <meta name="twitter:description" content="Instantly calculate Etsy listing, transaction, processing, regulatory, and Offsite Ad fees alongside break-even prices.">
+
+  <!-- SoftwareApplication Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Etsy Fee Calculator",
+    "operatingSystem": "All modern web browsers",
+    "applicationCategory": "BusinessApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free client-side Etsy fee calculator supporting US, UK, Canada, Australia, Eurozone, and India payment processing, regulatory operating fees, Offsite Ads, and break-even pricing.",
+    "url": "https://etsy-seo-tools-glhd.vercel.app/etsy-fee-calculator/"
+  }
+  </script>
+
+  <!-- FAQPage Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does Etsy take from a $100 sale?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On a standard $100 US sale with $0 shipping and no Offsite Ads, Etsy charges $9.95 total (9.95%): $0.20 listing fee, $6.50 transaction fee (6.5%), and $3.25 payment processing (3% + $0.25), leaving $90.05 before product costs. If the sale came from 15% Offsite Ads, total fees rise to $24.95."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I calculate Etsy fees in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Add the 6.5% transaction fee on item plus shipping, UK payment processing of 4% + £0.20, the 0.48% UK Regulatory Operating Fee, and the $0.20 USD (~£0.16 GBP) listing fee. Note that UK sellers without a VAT number may also see 20% VAT applied to Etsy's seller service fees."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does Etsy take from $20?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On a standard $20 US order with $0 shipping and no Offsite Ads, Etsy deducts $2.35 total (11.75%): $0.20 listing fee, $1.30 transaction fee (6.5%), and $0.85 payment processing (3% + $0.25), leaving $17.65 before material costs. With 15% Offsite Ads, total fees increase to $5.35."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the $29 fee on Etsy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The $29 charge is Etsy's one-time, non-refundable shop setup fee for new seller accounts. Introduced to reduce spam storefronts, the exact fee varies by country/location (often ranging between $15 and $29 USD) and is charged once when opening a new shop."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the fees Etsy charges for physical vs. digital listings?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both physical and digital items share the same $0.20 USD listing fee, 6.5% transaction fee, regional payment processing fee, and optional 12% or 15% Offsite Ads fee. The difference is that digital downloads eliminate buyer shipping revenue and physical postage costs."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+
+  <style>
+    .calc-shell {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .calc-shell { grid-template-columns: 1fr; }
+    }
+    .calc-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--color-sand);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    .calc-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .calc-tab-btn {
+      border: 1px solid var(--color-sand);
+      background: var(--bg-surface-alt);
+      color: var(--text-main);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .calc-tab-btn.active {
+      background: var(--color-terracotta);
+      border-color: var(--color-terracotta);
+      color: #FFFFFF;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    @media (max-width: 520px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+    .field-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.3rem;
+    }
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 0.58rem 0.75rem;
+      border: 1px solid var(--color-sand);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: var(--bg-surface-subtle);
+    }
+    .field-group input:focus,
+    .field-group select:focus {
+      outline: 2px solid var(--color-terracotta-border);
+      border-color: var(--color-terracotta);
+    }
+    .field-hint {
+      font-size: 0.74rem;
+      color: var(--text-light);
+      margin-top: 0.2rem;
+    }
+    .profit-hero {
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      background: var(--color-sage-light);
+      border: 1px solid var(--color-sage-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+    .profit-hero.is-loss {
+      background: #FFF5F5;
+      border-color: #FEB2B2;
+    }
+    .profit-num {
+      font-family: var(--font-heading);
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #2B6932;
+      line-height: 1.1;
+    }
+    .profit-hero.is-loss .profit-num { color: #9B2C2C; }
+    .kpi-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+    .kpi-mini {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--color-sand);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem;
+      text-align: center;
+    }
+    .kpi-mini-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+    .kpi-mini-val { font-size: 1.02rem; font-weight: 700; color: var(--text-main); margin-top: 0.15rem; }
+    .stacked-bar {
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--color-sand-light);
+      margin-bottom: 1.15rem;
+    }
+    .bar-seg-profit { background: var(--color-sage); transition: width 0.25s; }
+    .bar-seg-etsy { background: var(--color-terracotta); transition: width 0.25s; }
+    .bar-seg-cogs { background: #D97706; transition: width 0.25s; }
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .ledger-table tr { border-bottom: 1px solid var(--color-sand-light); }
+    .ledger-table td { padding: 0.48rem 0; }
+    .ledger-table td:last-child { text-align: right; font-weight: 600; }
+    .ledger-total { font-weight: 700; color: var(--color-terracotta); }
+    .diagram-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-sand);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      margin: 1.75rem 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .diagram-card img { width: 100%; border-radius: var(--radius-md); }
+    .diagram-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.65rem;
+    }
+    .region-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 768px) { .region-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .region-grid { grid-template-columns: 1fr; } }
+    .region-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-sand);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+    .region-card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="site-container">
+      <div class="header-inner">
+        <a href="/" class="brand-logo" aria-label="Etsy SEO Tools Home">
+          <div class="brand-icon">E</div>
+          <span class="brand-text">Etsy SEO <span>Tools</span></span>
+        </a>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-desktop">
+            <li><a href="/" class="nav-link">Home</a></li>
+            <li><a href="/tag-generator/" class="nav-link">Tag Generator</a></li>
+            <li><a href="/title-checker/" class="nav-link">Title Checker</a></li>
+            <li><a href="/etsy-fee-calculator/" class="nav-link active">Fee Calculator</a></li>
+            <li><a href="/cheat-sheet/" class="nav-link">Cheat Sheet</a></li>
+            <li><a href="/about/" class="nav-link">About</a></li>
+            <li><a href="#calculator-app" class="nav-btn">Calculate Profit</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobileNavPanel">
+      <ul class="mobile-nav-list">
+        <li><a href="/" class="mobile-nav-link">Home</a></li>
+        <li><a href="/tag-generator/" class="mobile-nav-link">Tag Generator</a></li>
+        <li><a href="/title-checker/" class="mobile-nav-link">Title Checker</a></li>
+        <li><a href="/etsy-fee-calculator/" class="mobile-nav-link active">Fee Calculator</a></li>
+        <li><a href="/cheat-sheet/" class="mobile-nav-link">Cheat Sheet</a></li>
+        <li><a href="/about/" class="mobile-nav-link">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="site-container">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Etsy Fee Calculator 2026 &bull; Real-Time Profit &amp; Margin Math
+        </div>
+        <h1 class="hero-title">
+          Etsy <span>Fee Calculator</span> &amp; Profit Estimator
+        </h1>
+        <p class="hero-subtitle">
+          Price every listing with confidence using our <strong style="color: var(--text-main);">free Etsy fee calculator</strong>. Instantly model listing charges, 6.5% transaction fees, country-specific payment processing, regulatory operating costs, Offsite Ads, and true net profit 100% in your browser.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Calculator -->
+    <section class="section" id="calculator-app">
+      <div class="site-container">
+        <div class="section-header" style="margin-bottom: 1.5rem;">
+          <h2 class="section-title">How Our Etsy Fee Calculator Computes Real Profit</h2>
+          <p class="section-desc">Enter your selling price, material costs, shipping, and country below — numbers update instantaneously.</p>
+        </div>
+
+        <div class="calc-shell">
+          <!-- Left Inputs -->
+          <div class="calc-panel">
+            <div class="calc-tabs">
+              <button type="button" class="calc-tab-btn active" id="modePhysicalBtn" onclick="setProductMode('physical')">Physical Product</button>
+              <button type="button" class="calc-tab-btn" id="modeDigitalBtn" onclick="setProductMode('digital')">Digital Download</button>
+              <button type="button" class="calc-tab-btn" onclick="loadPreset20()">$20 Test</button>
+              <button type="button" class="calc-tab-btn" onclick="loadPreset100()">$100 Test</button>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="shopRegion">Shop Bank Country / Currency</label>
+                <select id="shopRegion" onchange="onRegionChange()">
+                  <option value="US">United States (USD $ — 3% + $0.25)</option>
+                  <option value="UK">United Kingdom (GBP £ — 4% + £0.20 + 0.48% Reg)</option>
+                  <option value="CA_DOM">Canada Domestic/US (CAD $ — 3% + $0.25 + 0.50%)</option>
+                  <option value="CA_INTL">Canada International (CAD $ — 4% + $0.25 + 0.50%)</option>
+                  <option value="AU_DOM">Australia Domestic (AUD $ — 3% + $0.25)</option>
+                  <option value="AU_INTL">Australia International (AUD $ — 4% + $0.25)</option>
+                  <option value="EU_DE">Eurozone Germany (EUR € — 4% + €0.30)</option>
+                  <option value="EU_FR">Eurozone France (EUR € — 4% + €0.30 + 1.14%)</option>
+                  <option value="EU_ES">Eurozone Spain (EUR € — 4% + €0.30 + 0.88%)</option>
+                  <option value="EU_IT">Eurozone Italy (EUR € — 4% + €0.30 + 0.80%)</option>
+                  <option value="IN">India (INR ₹ — 5% + ₹25 + 0.05%)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="offsiteAds">Offsite Ads Attribution</label>
+                <select id="offsiteAds" onchange="recalcFees()">
+                  <option value="0">None / Organic Sale (0%)</option>
+                  <option value="0.15">Standard Offsite Ads &lt;$10k/yr (15%)</option>
+                  <option value="0.12">High-Volume Offsite Ads &gt;$10k/yr (12%)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="itemPrice">Item Selling Price (<span class="cur-sym">$</span>)</label>
+                <input type="number" id="itemPrice" value="35" min="0" step="0.01" oninput="recalcFees()">
+              </div>
+              <div class="field-group">
+                <label for="quantity">Order Quantity</label>
+                <input type="number" id="quantity" value="1" min="1" step="1" oninput="recalcFees()">
+                <div class="field-hint">Etsy charges $0.20 USD listing fee per unit sold</div>
+              </div>
+            </div>
+
+            <div class="form-grid-2" id="shippingRow">
+              <div class="field-group">
+                <label for="shippingCharged">Shipping Charged to Buyer (<span class="cur-sym">$</span>)</label>
+                <input type="number" id="shippingCharged" value="5" min="0" step="0.01" oninput="recalcFees()">
+              </div>
+              <div class="field-group">
+                <label for="shippingPaid">Actual Postage Label Cost (<span class="cur-sym">$</span>)</label>
+                <input type="number" id="shippingPaid" value="4.50" min="0" step="0.01" oninput="recalcFees()">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="cogsCost">Materials / COGS per Unit (<span class="cur-sym">$</span>)</label>
+                <input type="number" id="cogsCost" value="8" min="0" step="0.01" oninput="recalcFees()">
+              </div>
+              <div class="field-group">
+                <label for="discountPct">Shop Coupon / Sale Discount (%)</label>
+                <input type="number" id="discountPct" value="0" min="0" max="90" step="1" oninput="recalcFees()">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="salesTaxPct">Buyer Sales Tax / VAT (%) <span style="font-weight:400;color:var(--text-light);">(Optional)</span></label>
+                <input type="number" id="salesTaxPct" value="0" min="0" max="30" step="0.5" oninput="recalcFees()">
+                <div class="field-hint">Payment processing applies to tax-included total</div>
+              </div>
+              <div class="field-group">
+                <label for="etsyAdsSpend">Daily Etsy Ads / Unit Ad Budget (<span class="cur-sym">$</span>)</label>
+                <input type="number" id="etsyAdsSpend" value="0" min="0" step="0.1" oninput="recalcFees()">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="listingFeeLocal">Listing Fee in Shop Currency (<span class="cur-sym">$</span>)</label>
+                <input type="number" id="listingFeeLocal" value="0.20" min="0" step="0.01" oninput="recalcFees()">
+                <div class="field-hint">Auto-filled from $0.20 USD equivalent (editable)</div>
+              </div>
+              <div class="field-group">
+                <label for="currencyConv">Currency Conversion Fee?</label>
+                <select id="currencyConv" onchange="recalcFees()">
+                  <option value="0">Same Currency as Bank (0%)</option>
+                  <option value="0.025">Different Listing Currency (2.5%)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Results -->
+          <div class="calc-panel">
+            <div class="profit-hero" id="profitHeroBox">
+              <div>
+                <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted);">Estimated Net Profit</div>
+                <div class="profit-num" id="outNetProfit">$21.95</div>
+                <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem;" id="outGrossRevText">On $40.00 Gross Revenue</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Net Margin</div>
+                <div style="font-size: 1.45rem; font-weight: 700; color: var(--text-main);" id="outMarginPct">54.9%</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);" id="outFeePct">Fees: 13.9%</div>
+              </div>
+            </div>
+
+            <div class="kpi-mini-grid">
+              <div class="kpi-mini">
+                <div class="kpi-mini-label">Total Etsy Fees</div>
+                <div class="kpi-mini-val" id="outTotalFees">$5.55</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-label">Break-Even Price</div>
+                <div class="kpi-mini-val" id="outBreakEven">$14.70</div>
+              </div>
+              <div class="kpi-mini">
+                <div class="kpi-mini-label">Target (40% Margin)</div>
+                <div class="kpi-mini-val" id="outTargetPrice">$26.50</div>
+              </div>
+            </div>
+
+            <div class="stacked-bar" aria-label="Revenue distribution bar">
+              <div class="bar-seg-profit" id="barProfit" style="width: 55%;"></div>
+              <div class="bar-seg-etsy" id="barEtsy" style="width: 14%;"></div>
+              <div class="bar-seg-cogs" id="barCogs" style="width: 31%;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1rem;">
+              <span>&#9632; Net Profit</span>
+              <span>&#9632; Etsy Fees</span>
+              <span>&#9632; Materials + Postage + Ads</span>
+            </div>
+
+            <table class="ledger-table">
+              <tbody>
+                <tr><td>Order Subtotal (after discount + shipping)</td><td id="rowOrderBase">$40.00</td></tr>
+                <tr><td>Listing Fee ($0.20 USD &times; Qty)</td><td id="rowListing">$0.20</td></tr>
+                <tr><td>Transaction Fee (6.5%)</td><td id="rowTransaction">$2.60</td></tr>
+                <tr><td id="lblProcessing">Payment Processing (3% + $0.25)</td><td id="rowProcessing">$1.45</td></tr>
+                <tr><td id="lblRegulatory">Regulatory Operating Fee (0%)</td><td id="rowRegulatory">$0.00</td></tr>
+                <tr><td>Offsite Ads Fee</td><td id="rowOffsite">$0.00</td></tr>
+                <tr><td>Currency Conversion (2.5%)</td><td id="rowCurrency">$0.00</td></tr>
+                <tr class="ledger-total"><td>Total Deductions by Etsy</td><td id="rowTotalFees">$4.25</td></tr>
+                <tr><td>Seller Product + Postage + Etsy Ads Costs</td><td id="rowSellerCosts">$12.50</td></tr>
+                <tr style="border-bottom: none; font-weight: 700; color: #2B6932;"><td>Seller Bank Payout (Net Profit)</td><td id="rowFinalProfit">$23.25</td></tr>
+              </tbody>
+            </table>
+
+            <div style="display: flex; gap: 0.75rem; margin-top: 1.15rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary" style="flex: 1;" onclick="copySummary()">Copy Fee Summary</button>
+              <button type="button" class="btn btn-secondary" onclick="downloadCsv()">Export CSV</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Educational Guide -->
+    <section class="section" style="background: var(--bg-alt);">
+      <div class="site-container">
+        <div class="content-block" style="max-width: 900px; margin: 0 auto;">
+          <div class="section-header">
+            <span class="section-tag">Seller Pricing Reference</span>
+            <h2 class="section-title">Understanding Etsy Fees Per Sale &amp; Regional Rates</h2>
+          </div>
+
+          <p>
+            To protect profit margins in 2026, sellers must account for <strong style="color: var(--text-main);">etsy fees per transaction</strong> across listing renewals, payment processing, shipping charges, and optional ad attribution before setting retail prices or offering "free shipping."
+          </p>
+
+          <div class="diagram-card">
+            <img src="/images/etsy-fee-breakdown-chart.png" alt="Etsy fee calculator — 2026 US order breakdown chart for $20, $50, and $100 sales">
+            <div class="diagram-caption">Standard US seller fee breakdown across $20, $50, and $100 order values, with and without 15% Offsite Ads.</div>
+          </div>
+
+          <h3>Regional Payment Processing &amp; Regulatory Operating Fees</h3>
+          <p>
+            Processing rates and statutory digital service fees depend on where your bank account is registered. Choose your matching region in our calculator above:
+          </p>
+
+          <div class="region-grid">
+            <div class="region-card">
+              <h3>United States</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Built as an <strong style="color: var(--text-main);">etsy fee calculator us</strong> preset: 6.5% transaction fee, 3% + $0.25 USD payment processing, $0.20 listing fee, 0% regulatory fee.</p>
+            </div>
+            <div class="region-card">
+              <h3>United Kingdom</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Dedicated <strong style="color: var(--text-main);">etsy fee calculator UK</strong> rate: 6.5% transaction fee, 4% + &pound;0.20 processing, plus 0.48% UK Regulatory Operating Fee.</p>
+            </div>
+            <div class="region-card">
+              <h3>Canada</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Accurate <strong style="color: var(--text-main);">etsy fee calculator canada</strong> logic: 3% + C$0.25 domestic/US (4% international) plus 0.50% Canada Regulatory Fee.</p>
+            </div>
+            <div class="region-card">
+              <h3>Australia</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Configured as an <strong style="color: var(--text-main);">etsy fee calculator australia</strong> model: 3% + A$0.25 domestic processing (4% international) and 6.5% transaction fee.</p>
+            </div>
+            <div class="region-card">
+              <h3>Eurozone (EU)</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Supports <strong style="color: var(--text-main);">Etsy fee calculator euro</strong> rules: 4% + &euro;0.30 processing plus country regulatory rates (France 1.14%, Spain 0.88%, Italy 0.80%, Germany 0%).</p>
+            </div>
+            <div class="region-card">
+              <h3>India</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Includes <strong style="color: var(--text-main);">etsy fee calculator india</strong> deductions: 6.5% transaction fee, ~5% + &#8377;25 payment processing, and 0.05% regulatory fee.</p>
+            </div>
+          </div>
+
+          <div class="diagram-card">
+            <img src="/images/etsy-fee-country-comparison.png" alt="Etsy fee calculator — seller fee comparison across US, UK, Canada, Australia, Eurozone, and India">
+            <div class="diagram-caption">Estimated total standard fee percentage across six major Etsy seller markets on an equivalent ~$50 sale.</div>
+          </div>
+
+          <h3>Digital Downloads vs. Handmade Physical Shipments</h3>
+          <p>
+            Using an <strong style="color: var(--text-main);">Etsy fee calculator for digital products</strong> shows why SVG bundles, printable planners, and Canva templates enjoy higher profit margins: you keep zero postage deductions while still paying the $0.20 listing charge, 6.5% transaction fee, and local payment processing. Remember to factor in Etsy's 2.5% currency conversion charge if you list in USD while withdrawing to a non-USD bank.
+          </p>
+
+          <div class="diagram-card">
+            <img src="/images/etsy-pricing-margin-formula.png" alt="Etsy fee calculator — listing price and break-even profit margin formula">
+            <div class="diagram-caption">Subtract percentage fees, fixed charges, COGS, and postage cleanly before discounting or enabling free shipping.</div>
+          </div>
+
+          <!-- FAQ Section (All 5 People Also Ask queries) -->
+          <div class="faq-section" style="margin-top: 3rem;">
+            <div class="section-header" style="text-align: left; padding-bottom: 1rem;">
+              <h2 class="section-title" style="font-size: 1.6rem;">People Also Ask</h2>
+            </div>
+            <div class="faq-list">
+              <div class="faq-card">
+                <h3 class="faq-question">How much does Etsy take from a $100 sale?</h3>
+                <p class="faq-answer">
+                  On a standard $100 US sale with $0 shipping and no Offsite Ads, Etsy deducts <strong>$9.95 total (9.95%)</strong>: $0.20 listing fee, $6.50 transaction fee (6.5%), and $3.25 payment processing (3% + $0.25), leaving $90.05 before your material cost. If the buyer clicked a 15% Offsite Ad, total Etsy fees rise to <strong>$24.95</strong>.
+                </p>
+              </div>
+
+              <div class="faq-card">
+                <h3 class="faq-question">How do I calculate Etsy fees in the UK?</h3>
+                <p class="faq-answer">
+                  Add the 6.5% transaction fee on item price plus buyer shipping, UK Etsy Payments processing of 4% + &pound;0.20, the 0.48% UK Regulatory Operating Fee, and the $0.20 USD (~&pound;0.16 GBP) listing fee. Note that UK sellers without a VAT registration number may also see 20% VAT applied to Etsy's seller service charges.
+                </p>
+              </div>
+
+              <div class="faq-card">
+                <h3 class="faq-question">How much does Etsy take from $20?</h3>
+                <p class="faq-answer">
+                  On a standard $20 US order with $0 shipping and organic discovery, Etsy charges <strong>$2.35 total (11.75%)</strong>: $0.20 listing fee, $1.30 transaction fee (6.5%), and $0.85 payment processing (3% + $0.25), leaving $17.65 before production costs. If attributed to a 15% Offsite Ad, fees total <strong>$5.35</strong>.
+                </p>
+              </div>
+
+              <div class="faq-card">
+                <h3 class="faq-question">What is the $29 fee on Etsy?</h3>
+                <p class="faq-answer">
+                  The $29 charge is Etsy's one-time, non-refundable shop setup fee applied to new seller accounts during verification to deter spam shops. The exact setup charge varies by country and seller location (commonly ranging from $15 to $29 USD) and is billed once when launching a new shop.
+                </p>
+              </div>
+
+              <div class="faq-card">
+                <h3 class="faq-question">What are the fees Etsy charges on every listing vs. only when an item sells?</h3>
+                <p class="faq-answer">
+                  You pay the $0.20 USD listing fee upfront when publishing (or every 4 months when auto-renewing). Transaction fees (6.5%), payment processing, regulatory operating fees, and Offsite Ads fees are only deducted when a buyer actually completes a purchase. Next, optimize your keywords with our <a href="/tag-generator/">Tag Generator</a> and <a href="/title-checker/">Title Checker</a>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.85rem;">
+            <div class="brand-icon" style="width: 32px; height: 32px; font-size: 1rem;">E</div>
+            <h3 style="margin: 0;">Etsy SEO Tools</h3>
+          </div>
+          <p>Independent, free client-side tools helping Etsy makers price profitably and rank higher.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Tools &amp; Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/tag-generator/">Tag Generator</a></li>
+            <li><a href="/title-checker/">Title Checker</a></li>
+            <li><a href="/etsy-fee-calculator/">Etsy Fee Calculator</a></li>
+            <li><a href="/cheat-sheet/">SEO Cheat Sheet</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Transparency &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="/about/">About &amp; Mission</a></li>
+            <li><a href="/contact/">Contact Us</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/sitemap.xml">Sitemap (XML)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-disclaimer-box">
+        <strong>Disclaimer &amp; Trademark Notice:</strong> Etsy SEO Tools is an independent educational resource and is not affiliated with, endorsed by, or sponsored by Etsy, Inc.
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Etsy SEO Tools. All rights reserved.</div>
+        <div>100% Client-Side Calculator.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script>
+    const REGIONS = {
+      US:      { sym: '$', procPct: 0.03, procFlat: 0.25, regPct: 0,      listDefault: 0.20, label: '3% + $0.25',  regLabel: '0%' },
+      UK:      { sym: '£', procPct: 0.04, procFlat: 0.20, regPct: 0.0048, listDefault: 0.16, label: '4% + £0.20',  regLabel: '0.48%' },
+      CA_DOM:  { sym: '$', procPct: 0.03, procFlat: 0.25, regPct: 0.0050, listDefault: 0.27, label: '3% + $0.25',  regLabel: '0.50%' },
+      CA_INTL: { sym: '$', procPct: 0.04, procFlat: 0.25, regPct: 0.0050, listDefault: 0.27, label: '4% + $0.25',  regLabel: '0.50%' },
+      AU_DOM:  { sym: '$', procPct: 0.03, procFlat: 0.25, regPct: 0,      listDefault: 0.31, label: '3% + $0.25',  regLabel: '0%' },
+      AU_INTL: { sym: '$', procPct: 0.04, procFlat: 0.25, regPct: 0,      listDefault: 0.31, label: '4% + $0.25',  regLabel: '0%' },
+      EU_DE:   { sym: '€', procPct: 0.04, procFlat: 0.30, regPct: 0,      listDefault: 0.19, label: '4% + €0.30',  regLabel: '0%' },
+      EU_FR:   { sym: '€', procPct: 0.04, procFlat: 0.30, regPct: 0.0114, listDefault: 0.19, label: '4% + €0.30',  regLabel: '1.14%' },
+      EU_ES:   { sym: '€', procPct: 0.04, procFlat: 0.30, regPct: 0.0088, listDefault: 0.19, label: '4% + €0.30',  regLabel: '0.88%' },
+      EU_IT:   { sym: '€', procPct: 0.04, procFlat: 0.30, regPct: 0.0080, listDefault: 0.19, label: '4% + €0.30',  regLabel: '0.80%' },
+      IN:      { sym: '₹', procPct: 0.05, procFlat: 25.0, regPct: 0.0005, listDefault: 17.0, label: '5% + ₹25',    regLabel: '0.05%' }
+    };
+
+    let productMode = 'physical';
+    let lastCalcData = {};
+
+    function setProductMode(mode) {
+      productMode = mode;
+      document.getElementById('modePhysicalBtn').classList.toggle('active', mode === 'physical');
+      document.getElementById('modeDigitalBtn').classList.toggle('active', mode === 'digital');
+      const shipRow = document.getElementById('shippingRow');
+      if (mode === 'digital') {
+        document.getElementById('shippingCharged').value = '0';
+        document.getElementById('shippingPaid').value = '0';
+        shipRow.style.opacity = '0.45';
+      } else {
+        shipRow.style.opacity = '1';
+      }
+      recalcFees();
+    }
+
+    function onRegionChange() {
+      const reg = REGIONS[document.getElementById('shopRegion').value] || REGIONS.US;
+      document.getElementById('listingFeeLocal').value = reg.listDefault.toFixed(2);
+      document.querySelectorAll('.cur-sym').forEach(el => { el.textContent = reg.sym; });
+      recalcFees();
+    }
+
+    function loadPreset20() {
+      document.getElementById('shopRegion').value = 'US';
+      onRegionChange();
+      document.getElementById('itemPrice').value = '20';
+      document.getElementById('quantity').value = '1';
+      document.getElementById('shippingCharged').value = '0';
+      document.getElementById('shippingPaid').value = '0';
+      document.getElementById('cogsCost').value = '4';
+      document.getElementById('discountPct').value = '0';
+      document.getElementById('salesTaxPct').value = '0';
+      document.getElementById('offsiteAds').value = '0';
+      document.getElementById('etsyAdsSpend').value = '0';
+      document.getElementById('currencyConv').value = '0';
+      recalcFees();
+    }
+
+    function loadPreset100() {
+      document.getElementById('shopRegion').value = 'US';
+      onRegionChange();
+      document.getElementById('itemPrice').value = '100';
+      document.getElementById('quantity').value = '1';
+      document.getElementById('shippingCharged').value = '0';
+      document.getElementById('shippingPaid').value = '0';
+      document.getElementById('cogsCost').value = '25';
+      document.getElementById('discountPct').value = '0';
+      document.getElementById('salesTaxPct').value = '0';
+      document.getElementById('offsiteAds').value = '0';
+      document.getElementById('etsyAdsSpend').value = '0';
+      document.getElementById('currencyConv').value = '0';
+      recalcFees();
+    }
+
+    function fmt(n, sym) {
+      const sign = n < 0 ? '-' : '';
+      return sign + sym + Math.abs(n).toFixed(2);
+    }
+
+    function recalcFees() {
+      const reg = REGIONS[document.getElementById('shopRegion').value] || REGIONS.US;
+      const price = Math.max(0, parseFloat(document.getElementById('itemPrice').value) || 0);
+      const qty = Math.max(1, parseInt(document.getElementById('quantity').value, 10) || 1);
+      const shipCharged = Math.max(0, parseFloat(document.getElementById('shippingCharged').value) || 0);
+      const shipPaid = Math.max(0, parseFloat(document.getElementById('shippingPaid').value) || 0);
+      const cogs = Math.max(0, parseFloat(document.getElementById('cogsCost').value) || 0);
+      const discPct = Math.min(90, Math.max(0, parseFloat(document.getElementById('discountPct').value) || 0)) / 100;
+      const taxPct = Math.min(30, Math.max(0, parseFloat(document.getElementById('salesTaxPct').value) || 0)) / 100;
+      const offsiteRate = parseFloat(document.getElementById('offsiteAds').value) || 0;
+      const adSpend = Math.max(0, parseFloat(document.getElementById('etsyAdsSpend').value) || 0);
+      const listFeeUnit = Math.max(0, parseFloat(document.getElementById('listingFeeLocal').value) || 0);
+      const convRate = parseFloat(document.getElementById('currencyConv').value) || 0;
+
+      const itemsNet = price * qty * (1 - discPct);
+      const orderBase = itemsNet + shipCharged;
+      const taxAmt = orderBase * taxPct;
+      const grossCheckout = orderBase + taxAmt;
+
+      const listingFee = listFeeUnit * qty;
+      const txFee = orderBase * 0.065;
+      const procFee = grossCheckout * reg.procPct + reg.procFlat;
+      const regFee = orderBase * reg.regPct;
+      const offsiteFee = orderBase * offsiteRate;
+      const convFee = orderBase * convRate;
+
+      const totalEtsyFees = listingFee + txFee + procFee + regFee + offsiteFee + convFee;
+      const sellerCosts = cogs * qty + shipPaid + adSpend;
+      const netProfit = orderBase - totalEtsyFees - sellerCosts;
+      const marginPct = orderBase > 0 ? (netProfit / orderBase) * 100 : 0;
+      const feePct = orderBase > 0 ? (totalEtsyFees / orderBase) * 100 : 0;
+
+      // Exact algebraic Break-Even & Target 40% Margin per item price (for qty=1 & current ship/cost):
+      const varRate = 0.065 + (reg.procPct * (1 + taxPct)) + reg.regPct + offsiteRate + convRate;
+      const denomBE = Math.max(0.05, 1 - varRate);
+      const breakEvenRev = Math.max(0, (listingFee + reg.procFlat + sellerCosts) / denomBE - shipCharged);
+      const breakEvenItem = breakEvenRev / (qty * Math.max(0.01, 1 - discPct));
+
+      // Target 40% Net Profit Margin: netProfit = 0.40 * orderBase => (1 - varRate - 0.40) * orderBase = fixedCosts
+      const denom40 = Math.max(0.05, 1 - varRate - 0.40);
+      const targetRev = Math.max(0, (listingFee + reg.procFlat + sellerCosts) / denom40 - shipCharged);
+      const targetItem = targetRev / (qty * Math.max(0.01, 1 - discPct));
+
+      document.getElementById('outNetProfit').textContent = fmt(netProfit, reg.sym);
+      document.getElementById('profitHeroBox').classList.toggle('is-loss', netProfit < 0);
+      document.getElementById('outGrossRevText').textContent = 'On ' + fmt(orderBase, reg.sym) + ' Order Revenue';
+      document.getElementById('outMarginPct').textContent = marginPct.toFixed(1) + '%';
+      document.getElementById('outFeePct').textContent = 'Fees: ' + feePct.toFixed(1) + '%';
+
+      document.getElementById('outTotalFees').textContent = fmt(totalEtsyFees, reg.sym);
+      document.getElementById('outBreakEven').textContent = fmt(breakEvenItem, reg.sym);
+      document.getElementById('outTargetPrice').textContent = fmt(targetItem, reg.sym);
+
+      document.getElementById('rowOrderBase').textContent = fmt(orderBase, reg.sym);
+      document.getElementById('rowListing').textContent = fmt(listingFee, reg.sym);
+      document.getElementById('rowTransaction').textContent = fmt(txFee, reg.sym);
+      document.getElementById('lblProcessing').textContent = 'Payment Processing (' + reg.label + ')';
+      document.getElementById('rowProcessing').textContent = fmt(procFee, reg.sym);
+      document.getElementById('lblRegulatory').textContent = 'Regulatory Operating Fee (' + reg.regLabel + ')';
+      document.getElementById('rowRegulatory').textContent = fmt(regFee, reg.sym);
+      document.getElementById('rowOffsite').textContent = fmt(offsiteFee, reg.sym);
+      document.getElementById('rowCurrency').textContent = fmt(convFee, reg.sym);
+      document.getElementById('rowTotalFees').textContent = fmt(totalEtsyFees, reg.sym);
+      document.getElementById('rowSellerCosts').textContent = fmt(sellerCosts, reg.sym);
+      document.getElementById('rowFinalProfit').textContent = fmt(netProfit, reg.sym);
+
+      const denomBar = Math.max(orderBase, totalEtsyFees + sellerCosts, 1);
+      const pPct = Math.max(0, (netProfit / denomBar) * 100);
+      const fPct = Math.max(0, (totalEtsyFees / denomBar) * 100);
+      const cPct = Math.max(0, (sellerCosts / denomBar) * 100);
+      document.getElementById('barProfit').style.width = pPct.toFixed(1) + '%';
+      document.getElementById('barEtsy').style.width = fPct.toFixed(1) + '%';
+      document.getElementById('barCogs').style.width = cPct.toFixed(1) + '%';
+
+      lastCalcData = { sym: reg.sym, orderBase, listingFee, txFee, procFee, regFee, offsiteFee, convFee, totalEtsyFees, sellerCosts, netProfit, marginPct, breakEvenItem };
+    }
+
+    function copySummary() {
+      const d = lastCalcData;
+      const txt = [
+        'Etsy Fee Calculator Summary',
+        'Order Revenue: ' + fmt(d.orderBase, d.sym),
+        'Total Etsy Fees: ' + fmt(d.totalEtsyFees, d.sym) + ' (Listing ' + fmt(d.listingFee, d.sym) + ' + Tx ' + fmt(d.txFee, d.sym) + ' + Proc ' + fmt(d.procFee, d.sym) + ' + Reg ' + fmt(d.regFee, d.sym) + ' + Offsite ' + fmt(d.offsiteFee, d.sym) + ')',
+        'Seller Costs: ' + fmt(d.sellerCosts, d.sym),
+        'Net Profit: ' + fmt(d.netProfit, d.sym) + ' (' + d.marginPct.toFixed(1) + '% Margin)',
+        'Break-Even Price: ' + fmt(d.breakEvenItem, d.sym)
+      ].join('\n');
+      navigator.clipboard.writeText(txt).then(() => alert('Summary copied to clipboard!'));
+    }
+
+    function downloadCsv() {
+      const d = lastCalcData;
+      const rows = [
+        ['Metric', 'Amount'],
+        ['Order Revenue', d.orderBase.toFixed(2)],
+        ['Listing Fee', d.listingFee.toFixed(2)],
+        ['Transaction Fee (6.5%)', d.txFee.toFixed(2)],
+        ['Payment Processing', d.procFee.toFixed(2)],
+        ['Regulatory Fee', d.regFee.toFixed(2)],
+        ['Offsite Ads Fee', d.offsiteFee.toFixed(2)],
+        ['Currency Conversion', d.convFee.toFixed(2)],
+        ['Total Etsy Fees', d.totalEtsyFees.toFixed(2)],
+        ['Seller Costs', d.sellerCosts.toFixed(2)],
+        ['Net Profit', d.netProfit.toFixed(2)],
+        ['Net Margin %', d.marginPct.toFixed(2)]
+      ];
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'etsy-fee-breakdown.csv';
+      a.click();
+    }
+
+    window.addEventListener('DOMContentLoaded', onRegionChange);
+  </script>
+</body>
+</html>
