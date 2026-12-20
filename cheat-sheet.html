@@ -90,10 +90,34 @@
         <nav aria-label="Primary Navigation">
           <ul class="nav-desktop">
             <li><a href="/" class="nav-link">Home</a></li>
-            <li><a href="/tag-generator/" class="nav-link">Tag Generator</a></li>
-            <li><a href="/title-checker/" class="nav-link">Title Checker</a></li>
-            <li><a href="/cheat-sheet/" class="nav-link active">Cheat Sheet</a></li>
+            <li class="nav-dropdown">
+              <button type="button" class="nav-link active nav-dropdown-trigger" aria-haspopup="true">
+                <span>Tools</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="nav-dropdown-menu">
+                <div class="nav-dropdown-card">
+                  <a href="/tag-generator/" class="nav-dropdown-item">
+                    <span class="nav-dropdown-title">Tag Generator</span>
+                    <span class="nav-dropdown-sub">13 compliant 20-char tags</span>
+                  </a>
+                  <a href="/title-checker/" class="nav-dropdown-item">
+                    <span class="nav-dropdown-title">Title Checker</span>
+                    <span class="nav-dropdown-sub">Score &amp; optimize titles</span>
+                  </a>
+                  <a href="/etsy-fee-calculator/" class="nav-dropdown-item">
+                    <span class="nav-dropdown-title">Fee Calculator</span>
+                    <span class="nav-dropdown-sub">2026 fees &amp; net profit</span>
+                  </a>
+                  <a href="/cheat-sheet/" class="nav-dropdown-item">
+                    <span class="nav-dropdown-title">2026 SEO Cheat Sheet</span>
+                    <span class="nav-dropdown-sub">Printable ranking blueprint</span>
+                  </a>
+                </div>
+              </div>
+            </li>
             <li><a href="/about/" class="nav-link">About</a></li>
+            <li><a href="/contact/" class="nav-link">Contact</a></li>
             <li><a href="/tag-generator/" class="nav-btn">Start Free</a></li>
           </ul>
         </nav>
